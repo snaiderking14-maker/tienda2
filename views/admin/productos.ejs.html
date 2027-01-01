@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h1>Administrar Productos</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+
+  <h2>Nuevo producto</h2>
+  <form method="POST" action="/admin/productos">
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="number" name="precio" step="0.01" min="0" placeholder="Precio" required>
+    <input type="number" name="stock" min="0" placeholder="Stock" value="0">
+    <button type="submit">Crear</button>
+  </form>
+
+  <h2>Lista</h2>
+  <table>
+    <tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr>
+    <% productos.forEach(p => { %>
+    <tr>
+      <td><%= p.id %></td>
+      <td><input type="text" name="nombre" value="<%= p.nombre %>" form="form-<%= p.id %>" required></td>
+      <td><input type="number" name="precio" step="0.01" min="0" value="<%= p.precio %>" form="form-<%= p.id %>" required></td>
+      <td><input type="number" name="stock" min="0" value="<%= p.stock %>" form="form-<%= p.id %>"></td>
+      <td>
+        <button type="submit" form="form-<%= p.id %>">Guardar</button>
+        <form method="POST" action="/admin/productos/<%= p.id %>?_method=DELETE" style="display:inline;">
+          <button type="submit" onclick="return confirm('¿Borrar producto?')">Borrar</button>
+        </form>
+      </td>
+    </tr>
+    <% }); %>
+  </table>
+
+  <% productos.forEach(p => { %>
+    <form id="form-<%= p.id %>" method="POST" action="/admin/productos/<%= p.id %>?_method=PUT" style="display:none;"></form>
+  <% }); %>
+</div>
+<%- include('../partials/footer') %>

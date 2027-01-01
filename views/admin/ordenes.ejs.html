@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h1>Administrar Órdenes</h1>
+  <% if (ordenes.length === 0) { %><p>No hay órdenes.</p><% } %>
+  <% ordenes.forEach(o => { %>
+    <div class="card">
+      <h3>Orden #<%= o.id %> — <%= o.usuario_nombre %> (<%= o.usuario_correo %>)</h3>
+      <p>Estado: <strong><%= o.estado %></strong> | Fecha: <%= o.creada %></p>
+      <table>
+        <tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
+        <% o.items.forEach(i => { %>
+        <tr>
+          <td><%= i.producto_nombre %></td>
+          <td><%= i.cantidad %></td>
+          <td>$<%= i.precio.toFixed(2) %></td>
+          <td>$<%= (i.precio * i.cantidad).toFixed(2) %></td>
+        </tr>
+        <% }); %>
+      </table>
+      <p><strong>Total: $<%= o.total.toFixed(2) %></strong></p>
+      <% if (o.estado === 'pendiente') { %>
+        <form method="POST" action="/admin/ordenes/<%= o.id %>/procesar">
+          <button type="submit">Marcar como Procesado</button>
+        </form>
+      <% } %>
+    </div>
+  <% }); %>
+</div>
+<%- include('../partials/footer') %>

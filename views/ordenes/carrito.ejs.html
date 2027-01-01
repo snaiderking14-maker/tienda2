@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<div class="card">
+  <h1>Carrito</h1>
+  <% if (items.length === 0) { %>
+    <p>Carrito vacío. <a href="/productos">Ver productos</a></p>
+  <% } else { %>
+  <table>
+    <tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+    <% items.forEach(i => { %>
+    <tr>
+      <td><%= i.producto.nombre %></td>
+      <td>$<%= i.producto.precio.toFixed(2) %></td>
+      <td><%= i.cantidad %></td>
+      <td>$<%= (i.producto.precio * i.cantidad).toFixed(2) %></td>
+      <td>
+        <form method="POST" action="/ordenes/quitar/<%= i.producto_id %>">
+          <button type="submit">Quitar</button>
+        </form>
+      </td>
+    </tr>
+    <% }); %>
+  </table>
+  <p><strong>Total: $<%= total.toFixed(2) %></strong></p>
+  <form method="POST" action="/ordenes/confirmar">
+    <button type="submit">Confirmar Orden</button>
+  </form>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

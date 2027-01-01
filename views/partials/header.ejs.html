@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tienda en Línea</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+    nav { background: #333; color: #fff; padding: 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    nav a { color: #fff; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    .card { background: #fff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .5rem; border-bottom: 1px solid #ddd; text-align: left; }
+    input, select, button { padding: .5rem; margin: .25rem 0; }
+    button { cursor: pointer; }
+    .error { color: #c00; }
+    .exito { color: #080; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>Tienda</strong>
+    <% if (usuario) { %>
+      <a href="/inicio">Inicio</a>
+      <a href="/productos">Productos</a>
+      <a href="/ordenes">Carrito</a>
+      <a href="/mis-ordenes">Mis órdenes</a>
+      <% if (usuario.rol === 'admin') { %>
+        <a href="/admin/productos">Admin Productos</a>
+        <a href="/admin/ordenes">Admin Órdenes</a>
+      <% } %>
+      <span style="margin-left:auto;">Hola, <%= usuario.nombre %></span>
+      <a href="/salir">Salir</a>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a href="/clientes/nuevo">Registro</a>
+    <% } %>
+  </nav>
+  <div class="container">

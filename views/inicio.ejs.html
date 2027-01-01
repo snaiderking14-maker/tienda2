@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+<div class="card">
+  <h1>Bienvenido, <%= usuario.nombre %></h1>
+  <p>Rol: <strong><%= usuario.rol %></strong></p>
+  <ul>
+    <li><a href="/productos">Ver productos</a></li>
+    <li><a href="/ordenes">Ir al carrito</a></li>
+    <li><a href="/mis-ordenes">Ver mis órdenes</a></li>
+  </ul>
+</div>
+<%- include('partials/footer') %>
