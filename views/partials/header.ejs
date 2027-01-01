@@ -2,39 +2,376 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tienda en Línea</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
-    nav { background: #333; color: #fff; padding: 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
-    nav a { color: #fff; text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-    .card { background: #fff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: .5rem; border-bottom: 1px solid #ddd; text-align: left; }
-    input, select, button { padding: .5rem; margin: .25rem 0; }
-    button { cursor: pointer; }
-    .error { color: #c00; }
-    .exito { color: #080; }
+    :root {
+      --primary: #1e3a5f;
+      --primary-dark: #0f2744;
+      --primary-light: #dbeafe;
+      --accent: #2563eb;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --warning: #b45309;
+      --warning-light: #fef3c7;
+      --danger: #991b1b;
+      --danger-light: #fee2e2;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --radius: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: #eef2f7;
+      color: var(--gray-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      font-size: 15px;
+    }
+    .navbar {
+      background: linear-gradient(180deg, #1e3a5f 0%, #0f2744 100%);
+      color: #fff;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.25);
+      border-bottom: 3px solid #0a1d33;
+      overflow-x: auto;
+    }
+    .navbar .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-right: 1rem;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
+    .navbar a.nav-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.55rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.18s;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .navbar a.nav-link:hover {
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .navbar .spacer { flex: 1; }
+    .navbar .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.8rem 0.35rem 0.5rem;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 2.25rem 1.5rem; }
+    .page-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--primary);
+    }
+    .page-header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+    .page-header p { color: var(--gray-500); margin-top: 0.35rem; font-size: 0.95rem; }
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      border: 1.5px solid var(--primary);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      transition: box-shadow 0.2s;
+    }
+    .card:hover { box-shadow: var(--shadow); }
+    .card h1 { font-size: 1.55rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+    .card h2 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 0 0 1.1rem;
+      color: var(--primary);
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--gray-200);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.83rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+      font-family: inherit;
+      background: #fff;
+      color: var(--gray-900);
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.15);
+    }
+    .form-row { display: flex; gap: 0.85rem; align-items: flex-end; flex-wrap: wrap; }
+    .form-row .form-group { flex: 1; min-width: 140px; margin-bottom: 0; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s;
+      font-family: inherit;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.2);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(15, 23, 42, 0.25);
+    }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: #14532d;
+      box-shadow: 0 2px 4px rgba(21, 128, 61, 0.25);
+    }
+    .btn-success:hover { background: #166534; transform: translateY(-1px); }
+    .btn-danger { background: #fff; color: var(--danger); border-color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border-color: var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: #fff; }
+    .btn-sm { padding: 0.4rem 0.85rem; font-size: 0.8rem; }
+    .btn-block { width: 100%; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .alert {
+      padding: 0.85rem 1.1rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-left: 4px solid;
+    }
+    .alert-error { background: var(--danger-light); color: var(--danger); border-color: var(--danger); }
+    .alert-success { background: var(--success-light); color: var(--success); border-color: var(--success); }
+    .alert a { color: inherit; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th {
+      text-align: left;
+      padding: 0.8rem 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 2px solid var(--primary);
+      white-space: nowrap;
+      background: #f8fafc;
+    }
+    td { padding: 0.8rem 0.7rem; border-bottom: 1px solid var(--gray-200); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.3rem;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      border: 1.5px solid var(--primary);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.22s;
+      color: inherit;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    }
+    .product-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+      border-color: var(--primary-dark);
+    }
+    .product-card .product-icon {
+      font-size: 2.5rem;
+      text-align: center;
+      margin: 0.3rem 0 0.6rem;
+      line-height: 1;
+    }
+    .product-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--primary); }
+    .product-card .price { font-size: 1.55rem; font-weight: 800; color: var(--primary); margin: 0.3rem 0; letter-spacing: -0.5px; }
+    .product-card .stock { font-size: 0.82rem; color: var(--gray-500); margin-bottom: 0.9rem; }
+    .product-card form { display: flex; gap: 0.5rem; align-items: center; margin-top: auto; }
+    .product-card input[type="number"] {
+      width: 62px;
+      padding: 0.45rem;
+      text-align: center;
+      border: 1.5px solid var(--gray-300);
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .product-card input[type="number"]:focus { outline: none; border-color: var(--primary); }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-pending { background: var(--warning-light); color: var(--warning); border: 1px solid var(--warning); }
+    .badge-processed { background: var(--success-light); color: var(--success); border: 1px solid var(--success); }
+    .badge-admin { background: #ede9fe; color: #5b21b6; border: 1px solid #7c3aed; }
+    .badge-client { background: #e0f2fe; color: #0369a1; border: 1px solid #0284c7; }
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--gray-500); }
+    .empty-state .icon { font-size: 3.5rem; margin-bottom: 0.85rem; line-height: 1; opacity: 0.7; }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      margin: 1rem 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .total-row .amount { color: var(--primary-dark); font-size: 1.4rem; font-weight: 800; }
+    .auth-container { max-width: 440px; margin: 1.5rem auto; }
+    .auth-container .card { padding: 2.25rem; }
+    .auth-container h1 { text-align: center; margin-bottom: 1.5rem; font-size: 1.55rem; color: var(--primary); }
+    .auth-footer { text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--gray-500); }
+    .auth-footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .auth-footer a:hover { text-decoration: underline; }
+    .auth-footer code {
+      background: var(--gray-100);
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.8em;
+      border: 1px solid var(--gray-300);
+    }
+    .order-card {
+      border-left: 5px solid var(--warning);
+      border-top: 1px solid var(--gray-200);
+      border-right: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+      border-radius: 8px;
+    }
+    .order-card.processed { border-left-color: var(--success); }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .order-header h3 { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+    .order-meta { font-size: 0.85rem; color: var(--gray-500); margin: 0.5rem 0 1rem; }
+    @media (max-width: 640px) {
+      .navbar { padding: 0 1rem; height: 58px; }
+      .container { padding: 1.25rem 1rem; }
+      .card { padding: 1.25rem; }
+      .page-header h1 { font-size: 1.4rem; }
+      .form-row { flex-direction: column; align-items: stretch; }
+      .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.85rem; }
+    }
   </style>
 </head>
 <body>
-  <nav>
-    <strong>Tienda</strong>
+  <nav class="navbar">
+    <a href="<%= usuario ? '/inicio' : '/login' %>" class="brand">🛒 Tienda</a>
     <% if (usuario) { %>
-      <a href="/inicio">Inicio</a>
-      <a href="/productos">Productos</a>
-      <a href="/ordenes">Carrito</a>
-      <a href="/mis-ordenes">Mis órdenes</a>
+      <a href="/inicio" class="nav-link">Inicio</a>
+      <a href="/productos" class="nav-link">Productos</a>
+      <a href="/ordenes" class="nav-link">🛒 Carrito</a>
+      <a href="/mis-ordenes" class="nav-link">📋 Mis órdenes</a>
       <% if (usuario.rol === 'admin') { %>
-        <a href="/admin/productos">Admin Productos</a>
-        <a href="/admin/ordenes">Admin Órdenes</a>
+        <a href="/admin/productos" class="nav-link">⚙️ Productos</a>
+        <a href="/admin/ordenes" class="nav-link">📦 Órdenes</a>
       <% } %>
-      <span style="margin-left:auto;">Hola, <%= usuario.nombre %></span>
-      <a href="/salir">Salir</a>
+      <div class="spacer"></div>
+      <div class="user-badge">
+        <span class="badge <%= usuario.rol === 'admin' ? 'badge-admin' : 'badge-client' %>">
+          <%= usuario.rol %>
+        </span>
+        <%= usuario.nombre %>
+      </div>
+      <a href="/salir" class="btn btn-outline btn-sm">Salir</a>
     <% } else { %>
-      <a href="/login">Login</a>
-      <a href="/clientes/nuevo">Registro</a>
+      <div class="spacer"></div>
+      <a href="/login" class="nav-link">Iniciar sesión</a>
+      <a href="/clientes/nuevo" class="btn btn-primary btn-sm">Registrarse</a>
     <% } %>
   </nav>
   <div class="container">
